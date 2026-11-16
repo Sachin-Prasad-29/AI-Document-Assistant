@@ -23,13 +23,13 @@ async def lifespan(app: FastAPI):
 
     # Startup: create the data folders if they don't exist yet
     data_dir = Path(settings.data_dir)
-    (data_dir / "chroma").mkdir(parents=True, exist_ok=True)
+    # (data_dir / "chroma").mkdir(parents=True, exist_ok=True)
     (data_dir / "uploads").mkdir(parents=True, exist_ok=True)
 
     # Create the documents table. Must run after the folders exist
     # (SQLite needs data/ to create app.db) and after models are imported.
     init_db()
-
+    
     # Build the agent once; every request reuses it via request.app.state.agent
     app.state.agent = build_agent()
     logger.info("Agent ready. Application startup complete.")

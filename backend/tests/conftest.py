@@ -25,7 +25,7 @@ from app.main import app
 def db_session(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "data_dir", str(tmp_path))
     (tmp_path / "uploads").mkdir(exist_ok=True)
-    (tmp_path / "chroma").mkdir(exist_ok=True)
+    # (tmp_path / "chroma").mkdir(exist_ok=True)
 
     engine = create_engine(
         f"sqlite:///{tmp_path}/test.db", connect_args={"check_same_thread": False}

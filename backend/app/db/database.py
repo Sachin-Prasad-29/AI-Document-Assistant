@@ -3,24 +3,40 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 from app.config import settings
 
-# Points at data/app.db (the file is created on first connection)
-DATABASE_URL = f"sqlite:///{settings.data_dir}/app.db"
 
-# check_same_thread=False: FastAPI runs sync endpoints in a thread pool,
-# and SQLite blocks cross-thread use by default
-engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+def _sqlalchemy_url(url: str) -> str:
+    # Neon gives "postgresql://..."; SQLAlchemy needs the psycopg (v3) driver spelled out.
+    if url.startswith("postgres://"):
+        url = url.replace("postgres://", "postgresql://", 1)
+    if url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return url
 
-# Factory for DB sessions. Routes get one via get_db, agent tools use it directly.
+
+if settings.database_url:
+    DATABASE_URL = _sqlalchemy_url(settings.database_url)
+    engine = create_engine(
+        DATABASE_URL,
+        pool_pre_ping=True,   # Neon suspends idle compute; this revives dead connections
+        pool_recycle=300,     # drop connections older than 5 min
+        pool_size=5,
+        max_overflow=5,
+        # needed if you use Neon's "-pooler" (PgBouncer) host: no server-side prepared statements
+        connect_args={"prepare_threshold": None},
+    )
+else:
+    # Local fallback (tests / offline dev)
+    DATABASE_URL = f"sqlite:///{settings.data_dir}/app.db"
+    engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
+
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 
 class Base(DeclarativeBase):
-    # All ORM models inherit from this so SQLAlchemy can track their tables
     pass
 
 
 def get_db():
-    # FastAPI dependency: one session per request, always closed afterwards
     db = SessionLocal()
     try:
         yield db
@@ -29,7 +45,6 @@ def get_db():
 
 
 def init_db():
-    # Creates any missing tables. Call after models are imported so they're registered on Base.
     Base.metadata.create_all(bind=engine)
     _migrate_documents_uploaded_by_role()
 

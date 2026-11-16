@@ -20,6 +20,12 @@ class Settings(BaseSettings):
 
     # Supabase – used by app/auth.py to validate JWTs via JWKS
     supabase_url: str
+    database_url: str | None = None
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str | None = None      # empty string in .env -> set to None for local
+    qdrant_collection: str = "documents"
+    sparse_model: str = "Qdrant/bm25"
+    search_mode: str = "hybrid"
 
     # Load values from .env and ignore any keys we haven't declared above
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
