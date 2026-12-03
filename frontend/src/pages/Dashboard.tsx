@@ -9,7 +9,7 @@ import {
     uploadDocument,
     deleteDocument,
     summarizeDocument,
-    sendChatMessage,
+    streamChatMessage,
     resumeChat,
 } from '../api'
 import type { Document, ChatResponse, ApprovalRequest } from '../api'
@@ -423,30 +423,74 @@ function Dashboard({ session }: DashboardProps) {
     })
 
     const sendMessage = async (raw: string) => {
-        const text = raw.trim()
-        if (!text || chatLoading) return
-        const userMsg: ChatMessage = {
-            id: crypto.randomUUID(),
-            role: 'user',
-            text,
-            toolsUsed: [],
-            approval: null,
-            approvalResolved: null,
-            time: nowTime(),
-        }
-        setMessages((m) => [...m, userMsg])
-        setChatInput('')
-        setChatLoading(true)
-        try {
-            const res = await sendChatMessage(text, threadId)
-            setThreadId(res.thread_id)
-            setMessages((m) => [...m, assistantMessageFrom(res)])
-        } catch (err) {
-            addToast('error', 'Chat failed', errorMessage(err))
-        } finally {
-            setChatLoading(false)
-        }
+    const text = raw.trim()
+
+    if (!text || chatLoading) return
+
+    const userMsg: ChatMessage = {
+        id: crypto.randomUUID(),
+        role: 'user',
+        text,
+        toolsUsed: [],
+        approval: null,
+        approvalResolved: null,
+        time: nowTime(),
     }
+
+    setMessages((m) => [...m, userMsg])
+    setChatInput('')
+    setChatLoading(true)
+
+    const assistantId = crypto.randomUUID()
+
+    // Create empty assistant message immediately
+    const assistantMsg: ChatMessage = {
+        id: assistantId,
+        role: 'assistant',
+        text: '',
+        toolsUsed: [],
+        approval: null,
+        approvalResolved: null,
+        time: nowTime(),
+    }
+
+    setMessages((m) => [...m, assistantMsg])
+
+    try {
+        await streamChatMessage(
+            text,
+            threadId,
+
+            // Called whenever a new token/chunk arrives
+            (token) => {
+                setMessages((messages) =>
+                    messages.map((message) =>
+                        message.id === assistantId
+                            ? {
+                                  ...message,
+                                  text: message.text + token,
+                              }
+                            : message,
+                    ),
+                )
+            },
+
+            // Called when streaming finishes
+            (newThreadId) => {
+                setThreadId(newThreadId)
+            },
+        )
+    } catch (err) {
+        // Remove empty assistant message if request failed
+        setMessages((messages) =>
+            messages.filter((message) => message.id !== assistantId),
+        )
+
+        addToast('error', 'Chat failed', errorMessage(err))
+    } finally {
+        setChatLoading(false)
+    }
+}
 
     const resolveApproval = async (messageId: string, approved: boolean) => {
         if (!threadId) return

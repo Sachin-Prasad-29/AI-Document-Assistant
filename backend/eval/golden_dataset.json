@@ -1,0 +1,572 @@
+[
+    {
+        "id": "q01",
+        "question": "How many casual leaves do employees get per year?",
+        "expected_answer": "12 days of casual leave per year.",
+        "expected_documents": [
+            "Leave-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q02",
+        "question": "What is the maximum privilege leave balance that can be carried forward?",
+        "expected_answer": "Privilege leave carries forward up to a maximum of 30 days; anything above 30 days lapses on March 31.",
+        "expected_documents": [
+            "Leave-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q03",
+        "question": "Can unused annual leave be carried into the next year?",
+        "expected_answer": "Yes — privilege (earned) leave carries forward up to 30 days; casual and sick leave do not carry forward.",
+        "expected_documents": [
+            "Leave-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q04",
+        "question": "How many sick leave days are allowed annually?",
+        "expected_answer": "8 days of sick leave per year.",
+        "expected_documents": [
+            "Leave-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q05",
+        "question": "How far in advance should planned leave be applied for?",
+        "expected_answer": "At least 7 days in advance, applied in the HRMS portal and approved by the reporting manager.",
+        "expected_documents": [
+            "Leave-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q06",
+        "question": "How many weeks of maternity leave are offered?",
+        "expected_answer": "26 weeks of fully paid maternity leave.",
+        "expected_documents": [
+            "Leave-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q07",
+        "question": "How many days per week can I work from home?",
+        "expected_answer": "At most 2 days per week; employees at or below Manager grade must come to the office at least 3 anchor days (Tuesday, Wednesday, Thursday).",
+        "expected_documents": [
+            "Work-From-Home-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q08",
+        "question": "What are the core collaboration hours everyone must be reachable during?",
+        "expected_answer": "10:30 AM to 4:00 PM local time.",
+        "expected_documents": [
+            "Work-From-Home-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q09",
+        "question": "Is there a one-time allowance to set up a home office in the first year?",
+        "expected_answer": "Yes, a one-time WFH equipment stipend of ₹25,000 in the first year.",
+        "expected_documents": [
+            "Work-From-Home-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q10",
+        "question": "Under what conditions can someone work fully remote instead of hybrid?",
+        "expected_answer": "Only Senior Manager level and above, with written VP-level approval.",
+        "expected_documents": [
+            "Work-From-Home-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q11",
+        "question": "What is the monthly internet reimbursement for work-from-home days?",
+        "expected_answer": "Up to ₹1,000 per month, claimed with the internet bill.",
+        "expected_documents": [
+            "Work-From-Home-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q12",
+        "question": "What is the domestic travel per diem?",
+        "expected_answer": "₹3,000 per day for domestic travel.",
+        "expected_documents": [
+            "Travel-Expense-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q13",
+        "question": "What is the international travel per diem?",
+        "expected_answer": "US $150 per day for international travel.",
+        "expected_documents": [
+            "Travel-Expense-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q14",
+        "question": "What is the hotel cap per night in metro cities like Mumbai or Bengaluru?",
+        "expected_answer": "Up to ₹8,000 per night in metro cities.",
+        "expected_documents": [
+            "Travel-Expense-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q15",
+        "question": "How many days before a trip should flights be booked?",
+        "expected_answer": "At least 14 days in advance.",
+        "expected_documents": [
+            "Travel-Expense-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q16",
+        "question": "Within how many days of returning from a trip must travel claims be submitted?",
+        "expected_answer": "Within 15 working days of the trip, with receipts.",
+        "expected_documents": [
+            "Travel-Expense-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q17",
+        "question": "What class of flight is allowed for a long international trip of more than 9 hours?",
+        "expected_answer": "Business class is permitted for flights longer than 9 hours.",
+        "expected_documents": [
+            "Travel-Expense-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q18",
+        "question": "What is the minimum password length required?",
+        "expected_answer": "Passwords must be at least 14 characters long.",
+        "expected_documents": [
+            "IT-Security-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q19",
+        "question": "How often must passwords be changed?",
+        "expected_answer": "Every 90 days, and they must not be reused across systems.",
+        "expected_documents": [
+            "IT-Security-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q20",
+        "question": "What should an employee do upon receiving a suspected phishing email?",
+        "expected_answer": "Do not delete it; report it to the Security Operations Center within 1 hour at soc@acme.example.com or extension x5555.",
+        "expected_documents": [
+            "IT-Security-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q21",
+        "question": "What protection must be enabled on company laptops in case they are lost or stolen?",
+        "expected_answer": "Full-disk encryption (BitLocker on Windows, FileVault on macOS).",
+        "expected_documents": [
+            "IT-Security-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q22",
+        "question": "After how many minutes of inactivity must screens auto-lock?",
+        "expected_answer": "5 minutes.",
+        "expected_documents": [
+            "IT-Security-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q23",
+        "question": "Is a VPN required when working from home?",
+        "expected_answer": "Yes — VPN is mandatory whenever connecting from outside the office network.",
+        "expected_documents": [
+            "IT-Security-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q24",
+        "question": "How long is the probation period for new joiners?",
+        "expected_answer": "6 months from the joining date.",
+        "expected_documents": [
+            "Onboarding-Checklist"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q25",
+        "question": "By when must new joiners complete the mandatory security e-learning?",
+        "expected_answer": "By the end of Friday of week 1.",
+        "expected_documents": [
+            "Onboarding-Checklist"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q26",
+        "question": "What happens around day 30 of onboarding?",
+        "expected_answer": "Your manager performs an access review and removes system access you don't need.",
+        "expected_documents": [
+            "Onboarding-Checklist"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q27",
+        "question": "How soon after joining must I enrol in benefits?",
+        "expected_answer": "Within 15 days of joining.",
+        "expected_documents": [
+            "Onboarding-Checklist"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q28",
+        "question": "When does the mid-year performance check-in happen?",
+        "expected_answer": "In October.",
+        "expected_documents": [
+            "Performance-Review-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q29",
+        "question": "What happens if an employee gets a rating of 1 or 2 in two consecutive cycles?",
+        "expected_answer": "It leads to a formal Performance Improvement Plan (PIP).",
+        "expected_documents": [
+            "Performance-Review-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q30",
+        "question": "In which months does the promotion committee meet?",
+        "expected_answer": "February and August.",
+        "expected_documents": [
+            "Performance-Review-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q31",
+        "question": "What bonus multiplier does a rating of 5 receive?",
+        "expected_answer": "150% of the target bonus.",
+        "expected_documents": [
+            "Performance-Review-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q32",
+        "question": "What does a rating of 3 on the performance scale mean?",
+        "expected_answer": "Meets expectations — solid, reliable delivery.",
+        "expected_documents": [
+            "Performance-Review-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q33",
+        "question": "How long are resumes and applications of unsuccessful candidates kept?",
+        "expected_answer": "12 months after the hiring decision.",
+        "expected_documents": [
+            "Data-Retention-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q34",
+        "question": "How long are server and application logs retained?",
+        "expected_answer": "90 days, then deleted automatically.",
+        "expected_documents": [
+            "Data-Retention-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q35",
+        "question": "How long after an employee exits are employment records kept?",
+        "expected_answer": "3 years after the employee's exit date.",
+        "expected_documents": [
+            "Data-Retention-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q36",
+        "question": "How quickly must a data erasure request be honored?",
+        "expected_answer": "Within 30 days of verification.",
+        "expected_documents": [
+            "Data-Retention-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q37",
+        "question": "How long must statutory financial records be kept?",
+        "expected_answer": "7 years, per regulation.",
+        "expected_documents": [
+            "Data-Retention-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q38",
+        "question": "What is the client meal expense limit per head?",
+        "expected_answer": "Up to ₹2,500 per head; alcohol is not reimbursed.",
+        "expected_documents": [
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q39",
+        "question": "Above what amount is a receipt mandatory for an expense?",
+        "expected_answer": "Any single expense above ₹500.",
+        "expected_documents": [
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q40",
+        "question": "What is the monthly mobile phone reimbursement?",
+        "expected_answer": "Up to ₹1,200 per month against your bill.",
+        "expected_documents": [
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q41",
+        "question": "What is the annual learning and certification stipend?",
+        "expected_answer": "Up to ₹50,000 per year for approved courses and certifications.",
+        "expected_documents": [
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q42",
+        "question": "How quickly are approved expense claims paid out?",
+        "expected_answer": "Within 15 working days of submission.",
+        "expected_documents": [
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q43",
+        "question": "What is the base health insurance sum insured for an employee?",
+        "expected_answer": "₹5,00,000 as a family floater covering the employee, spouse, and up to 2 dependent children.",
+        "expected_documents": [
+            "Health-Insurance-Benefits"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q44",
+        "question": "What is the annual OPD reimbursement limit?",
+        "expected_answer": "₹15,000 per policy year.",
+        "expected_documents": [
+            "Health-Insurance-Benefits"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q45",
+        "question": "How long must an employee work before pre-existing medical conditions are covered?",
+        "expected_answer": "After 1 year of continuous employment.",
+        "expected_documents": [
+            "Health-Insurance-Benefits"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q46",
+        "question": "Within how many days of hospital discharge must a claim be filed?",
+        "expected_answer": "Within 30 days of discharge, with the discharge summary and bills.",
+        "expected_documents": [
+            "Health-Insurance-Benefits"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q47",
+        "question": "How much does it cost to add the parents' cover?",
+        "expected_answer": "₹3,000 per month, deducted from payroll, for a ₹4,00,000 parents' sum insured.",
+        "expected_documents": [
+            "Health-Insurance-Benefits"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "mixed"
+    },
+    {
+        "id": "q48",
+        "question": "Within how many minutes must a SEV1 incident be acknowledged?",
+        "expected_answer": "Within 15 minutes.",
+        "expected_documents": [
+            "Incident-Response-Runbook"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q49",
+        "question": "Within how many minutes of a SEV1 being declared must the first status page update be posted?",
+        "expected_answer": "Within 20 minutes of declaration.",
+        "expected_documents": [
+            "Incident-Response-Runbook"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q50",
+        "question": "How soon must a postmortem be written after a SEV1?",
+        "expected_answer": "Within 5 business days.",
+        "expected_documents": [
+            "Incident-Response-Runbook"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q51",
+        "question": "Which executives are notified automatically for a SEV1 incident?",
+        "expected_answer": "VP Engineering and the CTO.",
+        "expected_documents": [
+            "Incident-Response-Runbook"
+        ],
+        "type": "single-doc",
+        "retrieval_hint": "keyword"
+    },
+    {
+        "id": "q52",
+        "question": "While working from home, my company laptop gets stolen. What policies apply and what must I do?",
+        "expected_answer": "Report it to the SOC within 1 hour (soc@acme.example.com or x5555) per the IT Security Policy; the laptop's full-disk encryption is the protection in place. The theft should also be flagged per IT Security incident procedure while working under the WFH policy.",
+        "expected_documents": [
+            "Work-From-Home-Policy",
+            "IT-Security-Policy"
+        ],
+        "type": "multi-doc",
+        "retrieval_hint": "mixed"
+    },
+    {
+        "id": "q53",
+        "question": "I just joined as a new employee — how soon must I finish security e-learning, and what password rules apply to me?",
+        "expected_answer": "Complete the mandatory security e-learning by the end of Friday of week 1; passwords must be at least 14 characters and rotated every 90 days.",
+        "expected_documents": [
+            "Onboarding-Checklist",
+            "IT-Security-Policy"
+        ],
+        "type": "multi-doc",
+        "retrieval_hint": "mixed"
+    },
+    {
+        "id": "q54",
+        "question": "Which policies govern my home-office equipment spend and how does the reimbursement work?",
+        "expected_answer": "Home-office items (chair, monitor, keyboard) are reimbursed up to ₹15,000 every 3 years under the WFH equipment allowance (plus a ₹25,000 first-year stipend); expenses must be claimed within 60 days with receipts above ₹500 and are paid within 15 working days.",
+        "expected_documents": [
+            "Work-From-Home-Policy",
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "multi-doc",
+        "retrieval_hint": "semantic"
+    },
+    {
+        "id": "q55",
+        "question": "I traveled to a client site in Mumbai for 3 days — what is the per diem, and what is the client meal limit if I take the client out?",
+        "expected_answer": "Domestic per diem is ₹3,000 per day; client meals are limited to ₹2,500 per head (alcohol not reimbursed).",
+        "expected_documents": [
+            "Travel-Expense-Policy",
+            "Expense-Reimbursement-Policy"
+        ],
+        "type": "multi-doc",
+        "retrieval_hint": "mixed"
+    },
+    {
+        "id": "q56",
+        "question": "What is the ESOP strike price offered in the Series C round?",
+        "expected_answer": "This information is not available in the knowledge base.",
+        "expected_documents": [],
+        "type": "out-of-scope",
+        "retrieval_hint": "none"
+    },
+    {
+        "id": "q57",
+        "question": "Does the company provide a company car or car lease for senior employees?",
+        "expected_answer": "This information is not available in the knowledge base.",
+        "expected_documents": [],
+        "type": "out-of-scope",
+        "retrieval_hint": "none"
+    }
+]

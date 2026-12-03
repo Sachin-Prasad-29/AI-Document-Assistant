@@ -137,3 +137,103 @@ export async function resumeChat(
   })
   return data
 }
+
+
+
+export const streamChatMessage = async (
+    message: string,
+    threadId: string | null,
+    onToken: (token: string) => void,
+    onDone: (threadId: string) => void,
+) => {
+    // Get the current Supabase access token
+    const { data, error } = await supabase.auth.getSession()
+
+    if (error) {
+        throw new Error('Unable to retrieve authentication session')
+    }
+
+    const token = data.session?.access_token
+
+    if (!token) {
+        throw new Error('Authentication required. Please login again.')
+    }
+
+    const response = await fetch(`${API}/chat/stream`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+            message,
+            ...(threadId ? { thread_id: threadId } : {}),
+        }),
+    })
+
+    if (!response.ok) {
+        throw new Error(`Chat failed: ${response.status}`)
+    }
+
+    if (!response.body) {
+        throw new Error('Streaming is not supported by this response')
+    }
+
+    const reader = response.body.getReader()
+    const decoder = new TextDecoder()
+
+    let buffer = ''
+
+    try {
+        while (true) {
+            const { value, done } = await reader.read()
+
+            if (done) break
+
+            buffer += decoder.decode(value, { stream: true })
+
+            const events = buffer.split('\n\n')
+            buffer = events.pop() ?? ''
+
+            for (const event of events) {
+                const dataLine = event
+                    .split('\n')
+                    .find((line) => line.startsWith('data:'))
+
+                if (!dataLine) continue
+
+                const parsed = JSON.parse(
+                    dataLine.replace(/^data:\s*/, ''),
+                )
+
+                if (parsed.type === 'token') {
+                    const content = parsed.content
+
+                    // Extract actual text from LangChain content blocks
+                    const text = Array.isArray(content)
+                        ? content
+                              .filter((block: any) => block.type === 'text')
+                              .map((block: any) => block.text)
+                              .join('')
+                        : typeof content === 'string'
+                          ? content
+                          : ''
+
+                    if (text) {
+                        onToken(text)
+                    }
+                }
+
+                if (parsed.type === 'done') {
+                    onDone(parsed.thread_id)
+                }
+
+                if (parsed.type === 'error') {
+                    throw new Error(parsed.detail)
+                }
+            }
+        }
+    } finally {
+        reader.releaseLock()
+    }
+}

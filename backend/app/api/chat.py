@@ -169,3 +169,94 @@ def resume(
         raise HTTPException(status_code=502, detail=f"Agent error: {e}")
 
     return _build_response(thread_id=payload.thread_id, result=result)
+
+
+
+from fastapi.responses import StreamingResponse
+import json
+import uuid
+
+
+@router.post("/stream")
+def chat_stream(
+    payload: ChatRequest,
+    request: Request,
+    user: dict = Depends(get_current_user),
+):
+    agent = request.app.state.agent
+
+    thread_id = payload.thread_id or str(uuid.uuid4())
+
+    config = {
+        "configurable": {
+            "thread_id": thread_id,
+            "user_id": user["id"],
+            "user_role": user["role"],
+            "user": user,
+        }
+    }
+
+    logger.info(
+        "Streaming chat request thread_id=%s user_id=%s message=%r",
+        thread_id,
+        user["id"],
+        payload.message[:80],
+    )
+
+    # Don't allow another message while approval is pending
+    if _is_pending(agent, config):
+        raise HTTPException(
+            status_code=409,
+            detail="This thread has a pending approval. Call /chat/resume first.",
+        )
+
+    def generate():
+        try:
+            for chunk in agent.stream(
+                {
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": payload.message,
+                        }
+                    ]
+                },
+                config,
+                stream_mode="messages",
+            ):
+                # stream_mode="messages" returns:
+                # (message_chunk, metadata)
+
+                message_chunk, metadata = chunk
+
+                if message_chunk.content:
+                    yield f"data: {json.dumps({
+                        'type': 'token',
+                        'content': message_chunk.content,
+                    })}\n\n"
+
+            # Tell frontend that generation is complete
+            yield f"data: {json.dumps({
+                'type': 'done',
+                'thread_id': thread_id,
+            })}\n\n"
+
+        except Exception as e:
+            logger.exception(
+                "Agent streaming failed for thread_id=%s",
+                thread_id,
+            )
+
+            yield f"data: {json.dumps({
+                'type': 'error',
+                'detail': str(e),
+            })}\n\n"
+
+    return StreamingResponse(
+        generate(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        },
+    )
